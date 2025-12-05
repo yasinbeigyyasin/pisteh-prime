@@ -1,0 +1,583 @@
+/* --- 1. تعریف متغیرهای رنگ (Color Palette) --- */
+:root {
+    /* رنگ‌های اصلی برند */
+    --primary-color: #00a550;       /* سبز اصلی */
+    --primary-dark: #008f45;        /* سبز تیره (برای هاور) */
+    --secondary-color: #25D366;     /* سبز واتساپ */
+    
+    /* رنگ‌های متن */
+    --text-main: #1f2937;           /* خاکستری تیره (عنوان‌ها) */
+    --text-body: #4b5563;           /* خاکستری متوسط (متن بدنه) */
+    --text-light: #ffffff;          /* سفید */
+    --text-accent: #fef08a;         /* زرد روشن (برای تاکید در فوتر) */
+
+    /* رنگ‌های پس‌زمینه */
+    --bg-body: #f9fafb;             /* پس‌زمینه کلی صفحه */
+    --bg-white: #ffffff;
+    --bg-glass: rgb(255, 255, 255); /* شیشه‌ای سفید */
+    --bg-primary-light: rgba(0, 165, 80, 0.1); /* سبز خیلی کمرنگ */
+    --bg-overlay-shape: rgb(255, 255, 255); /* شکل طوسی زیر فوتر */
+    
+    /* سایه‌ها */
+    --shadow-color: rgba(0, 165, 80, 0.25);
+    --shadow-pulse: rgba(34, 197, 94, 0.7);
+}
+
+/* --- 2. تنظیمات عمومی --- */
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+html {
+    /* scroll-behavior: smooth;  <-- این خط را پاک کنید یا کامنت کنید */
+    height: auto;
+}
+
+/* کلاس کمکی برای لنیز */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* --- 3. کلاس‌های رنگ متن (Text Utilities) --- */
+.text-main { color: var(--text-main); }
+.text-body { color: var(--text-body); }
+.text-primary { color: var(--primary-color); }
+.text-light { color: var(--text-light); }
+.text-accent { color: var(--text-accent); }
+.text-secondary { color: var(--secondary-color); } /* واتساپ */
+
+/* --- 4. کلاس‌های رنگ پس‌زمینه (Background Utilities) --- */
+.bg-primary { background-color: var(--primary-color); }
+.bg-white-custom { background-color: var(--bg-white); }
+.bg-primary-light { background-color: var(--bg-primary-light); }
+.bg-glass-header { background-color: transparent; } /* هدر همیشه شفاف */
+.bg-glass-card { 
+    background-color: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(12px);
+}
+.bg-overlay-shape { background-color: var(--bg-overlay-shape); }
+.bg-whatsapp { background-color: var(--secondary-color); }
+
+/* گرادینت فوتر */
+.bg-footer-gradient {
+    background: linear-gradient(to left, var(--primary-dark), var(--primary-color));
+}
+
+/* --- 5. دکمه‌ها و تعاملات (Buttons & Interactions) --- */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.hover-text-primary:hover {
+    color: var(--primary-color);
+}
+
+/* دکمه واتساپ */
+.btn-whatsapp {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    border: 4px solid var(--bg-white);
+}
+.btn-whatsapp:hover {
+    background-color: #1da851;
+}
+
+/* --- 6. انیمیشن‌ها --- */
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 var(--shadow-pulse); }
+    70% { box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.animate-pulse-green {
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* --- 7. سایه‌ها و بوردرها --- */
+.shadow-footer {
+    box-shadow: -20px 20px 60px var(--shadow-color);
+}
+.border-light {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+.selection-custom::selection {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+/* --- انیمیشن شناور (Floating) برای عکس درباره ما --- */
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* حرکت کم به بالا */
+}
+
+.animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite; /* زمان طولانی برای نرمی حرکت */
+}
+
+/* استایل عکس درباره ما برای زیبایی بیشتر */
+.about-image-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* یک هاله رنگی پشت عکس برای عمق دادن */
+.about-image-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background-color: var(--bg-primary-light);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: -1;
+}
+/* --- Hero Slider Animations --- */
+
+.hero-slider-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px; /* همان گردی قبلی */
+    /* سایه و بوردر سفید */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 8px solid white;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    
+    /* حالت اولیه (مخفی) */
+    opacity: 0;
+    transform: scale(1.1); /* کمی زوم شده */
+    z-index: 1;
+    
+    /* تنظیم ترنزیشن برای نرمی حرکت */
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+    
+    /* ماسک برای افکت پرده‌ای (از راست بسته است) */
+    clip-path: inset(0 0 0 100%); 
+}
+
+.hero-slide.active {
+    /* حالت فعال (نمایان) */
+    opacity: 1;
+    transform: scale(1); /* به اندازه طبیعی برمی‌گردد */
+    z-index: 10;
+    
+    /* ماسک باز می‌شود (کامل دیده می‌شود) */
+    clip-path: inset(0 0 0 0);
+}
+
+/* دکمه‌های اسلایدر */
+.slider-btn {
+    position: absolute;
+    bottom: 20px;
+    z-index: 20;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-btn:hover {
+    background: white;
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.slider-btn-next { left: 80px; }
+.slider-btn-prev { left: 20px; }
+
+/* خط‌های نشانگر پایین (Indicators) */
+.slider-dots {
+    position: absolute;
+    bottom: 35px;
+    right: 30px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 30px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: white;
+    width: 50px;
+}
+/* --- استایل‌های کارت وبلاگ --- */
+.blog-card {
+    background-color: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.03);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -10px rgba(0, 165, 80, 0.15); /* سایه سبز */
+}
+
+/* کانتینر عکس */
+.blog-thumb-box {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.blog-thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blog-card:hover .blog-thumb-box img {
+    transform: scale(1.1); /* زوم عکس هنگام هاور */
+}
+
+/* تاریخ شناور */
+.blog-date-badge {
+    position: absolute;
+    top: 20px;       /* فاصله از بالا */
+    left: 20px;      /* فاصله از چپ */
+    right: auto;     /* غیرفعال کردن راست */
+    bottom: auto;    /* غیرفعال کردن پایین */
+    
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 16px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    min-width: 60px;
+    z-index: 10; /* اطمینان از اینکه روی عکس می‌ماند */
+}
+
+
+.blog-day {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary-color);
+}
+
+.blog-month {
+    font-size: 12px;
+    color: var(--text-body);
+    margin-top: 2px;
+}
+
+/* محتوا */
+.blog-content {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-category {
+    font-size: 12px;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.blog-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    transition: color 0.3s;
+}
+
+.blog-card:hover .blog-title {
+    color: var(--primary-color);
+}
+
+.blog-excerpt {
+    font-size: 14px;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.blog-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-top: auto;
+}
+
+.blog-card:hover .blog-link {
+    color: var(--primary-color);
+}
+
+.blog-card:hover .blog-link svg {
+    transform: translateX(-5px); /* حرکت فلش به سمت چپ */
+}
+/* --- انیمیشن ورود باکس هیرو از چپ --- */
+
+@keyframes slideInHero {
+    0% {
+        opacity: 0;
+        /* شروع: بیرون از کادر در سمت چپ، با چرخش منفی */
+        transform: translateX(-200px) rotate(-12deg) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        /* پایان: سر جای اصلی با چرخش ۳ درجه (طبق دیزاین شما) */
+        transform: translateX(0) rotate(3deg) scale(1);
+    }
+}
+
+.animate-hero-slide-left {
+    /* اجرای انیمیشن در ۱.۲ ثانیه با حالت نرم */
+    animation: slideInHero 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    
+    /* مطمئن می‌شویم که قبل از لود شدن مخفی است */
+    opacity: 0; 
+    
+    /* تاخیر کم برای اینکه بعد از لود صفحه شروع شود */
+    animation-delay: 0.3s; 
+}
+/* --- انیمیشن ورود متن از راست --- */
+@keyframes slideInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100px); /* شروع از ۱۰۰ پیکسل سمت راست */
+        filter: blur(10px); /* کمی تار در شروع */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0; /* در ابتدا مخفی */
+}
+
+/* کلاس‌های تاخیر برای اینکه خط به خط بیایند (قشنگ‌تر می‌شود) */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.3s; }
+.delay-300 { animation-delay: 0.5s; }
+
+
+#header {
+    /* تنظیمات پایه */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* حالت پیش‌فرض (وقتی بالای صفحه هستید) */
+.glass-header-initial {
+    background: rgba(255, 255, 255, 0.05); /* سفیدی بسیار کم */
+    backdrop-filter: blur(5px);            /* تاری ملایم */
+    -webkit-backdrop-filter: blur(5px);    /* پشتیبانی سافاری */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* حالت اسکرول شده (وقتی کاربر پایین می‌رود - شیشه‌ای غلیظ) */
+#header.scrolled {
+    background: rgba(255, 255, 255, 0.65); /* شیشه شیری رنگ */
+    backdrop-filter: blur(20px) saturate(180%); /* تاری زیاد + اشباع رنگ برای زیبایی */
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6); /* خط مرز شیشه‌ای */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07); /* سایه نرم */
+    padding-top: 1rem !important;    /* جمع و جور شدن هدر */
+    padding-bottom: 1rem !important;
+}
+
+/* اصلاح رنگ لینک‌ها در حالت اسکرول برای خوانایی بهتر */
+#header.scrolled .text-body {
+    color: var(--text-main);
+    font-weight: 600;
+}
+/* --- استایل‌های پیشرفته کارت محصول (Products) --- */
+
+.product-card-special {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* حالت فنری نرم */
+    overflow: hidden; /* برای جلوگیری از بیرون زدن زوم عکس */
+    position: relative;
+    z-index: 1;
+}
+
+/* --- انیمیشن هاور (Hover Effects) --- */
+
+/* ۱. بالا آمدن کارت و ایجاد سایه رنگی */
+.product-card-special:hover {
+    transform: translateY(-12px); /* حرکت به بالا */
+    box-shadow: 0 20px 40px -5px rgba(0, 165, 80, 0.15); /* سایه سبز ملایم */
+    border-color: rgba(0, 165, 80, 0.2);
+    z-index: 2;
+}
+
+/* ۲. زوم شدن عکس داخل کارت */
+.product-card-special img {
+    transition: transform 0.7s ease;
+    will-change: transform;
+}
+
+.product-card-special:hover img {
+    transform: scale(1.12) rotate(2deg); /* زوم و چرخش بسیار ریز */
+}
+
+/* ۳. دکمه افزودن (که مخفی بود) */
+.product-action-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(50px); /* پیش‌فرض: پایین و مخفی */
+    background: var(--primary-color);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 15px rgba(0, 165, 80, 0.3);
+}
+
+/* نمایش دکمه هنگام هاور */
+.product-card-special:hover .product-action-btn {
+    transform: translateX(-50%) translateY(-10px); /* حرکت به جای اصلی */
+    opacity: 1;
+}
+
+.product-action-btn:hover {
+    background: var(--text-main); /* تغییر رنگ دکمه هنگام هاور روی خود دکمه */
+    transform: translateX(-50%) translateY(-10px) scale(1.05);
+}
+
+/* --- انیمیشن ورود (Scroll Entry Animation) --- */
+/* این کلاس‌ها با جاوااسکریپت فعال می‌شوند */
+
+.reveal-item {
+    opacity: 0;
+    /* موقعیت اولیه در کلاس‌های effect تعریف شده است */
+    transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+/* وقتی کلاس active اضافه شود (توسط JS) */
+.reveal-item.active {
+    opacity: 1;
+    transform: translate(0, 0) !important;
+    filter: blur(0) !important;
+}
+
+/* انیمیشن ورود از پایین به بالا */
+.effect-slide-up {
+    /* شروع: پایین‌تر از جای اصلی (مثبت Y) */
+    transform: translateY(80px); 
+    filter: blur(4px);
+}
+
+/* وقتی اکتیو شد (توسط JS)، به جای اصلی (0) برمی‌گردد */
+.reveal-item.active {
+    opacity: 1;
+    transform: translate(0, 0) !important;
+    filter: blur(0) !important;
+}
+/* گرادینت اختصاصی بنر جدید (سبز روشن به تیره) */
+.bg-cta-gradient {
+    background: linear-gradient(135deg, #4ade80 0%, var(--primary-color) 100%);
+}
+/* حرکت از راست به چپ (برای ستون راست) */
+.effect-slide-right {
+    transform: translateX(100px); /* شروع از ۱۰۰ پیکسل سمت راست */
+    filter: blur(4px);
+}
+
+/* حرکت از چپ به راست (برای ستون چپ) */
+.effect-slide-left {
+    transform: translateX(-100px); /* شروع از ۱۰۰ پیکسل سمت چپ */
+    filter: blur(4px);
+}
+
+/* زوم شدن (برای لوگوی وسط) */
+.effect-zoom {
+    transform: scale(0.5);
+    filter: blur(4px);
+}
+
+/* وقتی کلاس active اضافه می‌شود (توسط JS که قبلاً دارید) */
+.reveal-item.active {
+    transform: translate(0, 0) scale(1) !important;
+    filter: blur(0) !important;
+    opacity: 1;
+}
